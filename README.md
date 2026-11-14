@@ -15,14 +15,14 @@
 
 I am an AI engineer. I build **LLM evaluation platforms, agent systems and the tooling around them**: benchmarks with human-adjudicated gold labels and release gates, standards-driven Agent Skills, and MCP servers that give an agent real tools without handing it the runtime.
 
-Most recently, as a contract AI engineer, I built a production LLM evaluation platform (a 923-case benchmark with human-adjudicated gold labels, bootstrap confidence intervals and release gates), and wrote a character-level GPT from a single neuron up in [neuron-to-gpt](https://github.com/muend/neuron-to-gpt). My degree is in city and regional planning, which is why much of my open-source agent tooling was first built for geospatial work.
+Most recently, as an AI engineer, I built an LLM evaluation platform (a 923-case benchmark, 569 cases with human-adjudicated gold labels, bootstrap confidence intervals and release gates), and I am building language models from first principles in [neuron-to-gpt](https://github.com/muend/neuron-to-gpt). My degree is in city and regional planning, which is why much of my open-source agent tooling was first built for geospatial work.
 
 The through-line is evidence. Every number below comes from a benchmark, a manifest or a released artifact in the repo it describes or, for client work, from the engagement's own records. Where a result does not exist yet, the repo says so instead of implying one.
 
 <p align="center">
   <img src="https://img.shields.io/badge/benchmark_cases-923-0B7F47?style=for-the-badge" alt="923 benchmark cases">
   <img src="https://img.shields.io/badge/Agent_Skills-18-0F8A4A?style=for-the-badge" alt="18 Agent Skills">
-  <img src="https://img.shields.io/badge/MCP_tools-100-2C7FB8?style=for-the-badge" alt="100 MCP tools">
+  <img src="https://img.shields.io/badge/geoprocessing_tools-100-2C7FB8?style=for-the-badge" alt="100 geoprocessing tools">
   <img src="https://img.shields.io/badge/routing_accuracy-96.41%25-0F8A4A?style=for-the-badge" alt="96.41 percent full-route accuracy">
   <img src="https://img.shields.io/badge/PyPI_packages-2-3775A9?style=for-the-badge" alt="2 PyPI packages">
 </p>
@@ -31,16 +31,16 @@ The through-line is evidence. Every number below comes from a benchmark, a manif
 
 ## Experience
 
-**AI Engineer (Contract) · EatBetter, AI-powered nutrition app · Aug – Oct 2026** · [case study](https://muend.github.io/projects/eatbetter.html)
+**AI Engineer · EatBetter, AI-powered nutrition app · September 2026** · [case study](https://muend.github.io/projects/eatbetter.html)
 
-- **Evaluation platform.** Built a 923-case benchmark from scratch: 569 human-adjudicated gold labels, a 277-case sealed holdout, 16 deterministic metrics and 742 automated tests in CI. Comparisons use user-clustered bootstrap CIs, and the release gate counts missing evidence as a failure.
-- **Model decisions by measurement.** Retired a 7× costlier model after showing no gain (ΔF1 −0.006, 95% CI [−0.023, +0.012]) and shut down a candidate pipeline that lost to the bare model in 4 of 4 comparisons.
-- **Assistant safety.** On a frozen 400-case scorecard, a fix for users with long memory profiles cut the missed-allergy-context veto rate from 96.4% to 2.1%, the only one of ten candidates to pass the gate.
-- **Production data quality.** In a live PostgreSQL catalog of about 387k rows, soft-deleted 88,970 and unpublished 90,735, each write rehearsed as a ROLLBACK against a predicted row count before a human-approved COMMIT.
+- **Evaluation platform.** Built a 923-case benchmark from scratch: 569 human-adjudicated gold labels, a 277-case sealed holdout, 16 implemented metrics and 742 automated tests in CI. Comparisons use user-clustered bootstrap CIs, with evaluators that never count a missing measurement as zero, and a three-part release gate that does not treat missing evidence as a regression.
+- **Model decisions by measurement.** Ruled out a candidate that cost 7× more after measuring no gain (ΔF1 −0.006, 95% CI [−0.023, +0.012]), and dropped a 12× costlier candidate pipeline that trailed the bare model in 4 of 4 comparisons (exact F1, 383 DEV cases, single run).
+- **Assistant safety.** On a frozen 400-case offline scorecard, a fix cut the missed-allergy-context veto rate from 96.4% to 2.1%, the only one of ten candidates to pass the gate. It was still behind a flag at the end of the engagement, so this is not a live incident rate.
+- **Production data quality.** In a live PostgreSQL catalog of about 387k rows, soft-deleted 88,970 and unpublished 90,735, write steps followed plan → ROLLBACK rehearsal → expected-row-count check → human-approved COMMIT (one step skipped its separate rehearsal; the count matched).
 
-**Undergraduate Researcher · TÜBİTAK 2209-A · 2026–2027.** Sentinel-2 crop classification with U-Net segmentation and spatially blocked validation, built on `sentinel-crop-pipeline`.
+**TÜBİTAK 2209-A Sentinel-2 crop-mapping study (İzmir/Urla):** built `sentinel-crop-pipeline`, the data-preparation stage for U-Net work (spatially blocked splits); no model results claimed.
 
-**Education.** B.Sc. City and Regional Planning, İzmir Institute of Technology (expected June 2027) · B.Sc. Management Information Systems, Istanbul University (concurrent second degree).
+**Education.** B.Sc. City and Regional Planning, İzmir Institute of Technology (expected June 2027) · B.Sc. Management Information Systems, Istanbul University AUZEF (concurrent second degree, expected June 2027).
 
 ---
 
@@ -49,14 +49,15 @@ The through-line is evidence. Every number below comes from a benchmark, a manif
 | System | What it is | Status | Links |
 |---|---|---|---|
 | **benchfck** | Deterministic evaluation generator and exact Rust harness for machine-state tasks | v0.4.0-alpha engineering candidate · no model results published | [Repo](https://github.com/muend/benchfck) · [Validity contract](https://github.com/muend/benchfck/blob/main/VALIDITY.md) |
-| **neuron-to-gpt** | Eight-week path from a single neuron to a character-level GPT, written from scratch | Public · 4.8M parameters trained on an A100 · val NLL 1.4723 on Shakespeare | [Repo](https://github.com/muend/neuron-to-gpt) · [Week 8 results](https://github.com/muend/neuron-to-gpt/tree/main/week08) |
-| **geoai-skills** | 18 Agent Skills covering the geospatial lifecycle, routed by an orchestrator | v0.4.0 · MIT · routing benchmarked 2026-08-05 | [Repo](https://github.com/muend/geoai-skills) · [Benchmark](https://github.com/muend/geoai-skills/blob/main/BENCHMARK.md) |
-| **arcgis-mcp-bridge** | MCP server exposing 100 ArcGIS Pro / ArcPy geoprocessing tools to LLM hosts | Apache-2.0 · PyPI · Glama A-rated | [Repo](https://github.com/muend/arcgis-mcp-bridge) · [PyPI](https://pypi.org/project/arcgis-mcp-bridge/) · [Glama](https://glama.ai/mcp/servers/muend/arcgis-mcp-bridge) |
+| **neuron-to-gpt** | Path from a single neuron to GPT-2-scale models, implemented step by step (PyTorch from week 3) | Public · Week 10 GPT-2 124M weight transfer with logits parity (historical stage) · Week 12 and G4: a separate, randomly initialised 124M-parameter model, then continued training from its own checkpoint, validation NLL 4.985 → 3.666, HellaSwag 30.5% on 1,000 held-out examples vs 33.7% for the GPT-2 reference · no claim of parity with GPT-2 | [Repo](https://github.com/muend/neuron-to-gpt) |
+| **geoai-skills** | 18 Agent Skills covering the geospatial lifecycle, routed by an orchestrator | v0.4.1 · MIT · routing benchmarked 2026-08-05 | [Repo](https://github.com/muend/geoai-skills) · [Benchmark](https://github.com/muend/geoai-skills/blob/main/BENCHMARK.md) |
+| **arcgis-mcp-bridge** | MCP server exposing 100 ArcGIS Pro / ArcPy geoprocessing tools to LLM hosts | Apache-2.0 · PyPI · Glama tool-definition quality A (3.5/5, scored 2026-09-25) · 8/8 smoke cases on a real ArcGIS Pro 3.7 runtime, plus 86 tests against ArcPy mocks | [Repo](https://github.com/muend/arcgis-mcp-bridge) · [PyPI](https://pypi.org/project/arcgis-mcp-bridge/) · [Glama](https://glama.ai/mcp/servers/muend/arcgis-mcp-bridge) |
 | **Pixel LLM** | Godot game that walks the player through building a language model in 10 stages, from data collection to launch | In development · private repo | [Project page](https://muend.github.io/projects/pixel-llm.html) |
-| **PlaceTwin** | 3D digital twin and studio panel for two urban-design sites in Ayvalık, with a tool-calling Claude assistant grounded in the twin's data | In use by a university design studio · private repo | [Project page](https://muend.github.io/projects/placetwin.html) |
-| **FOUNDER.EXE** | Startup simulation encoding Turkish and US tax, grant, SAFE and cap-table rules | Published · Windows x64 · paid | [itch.io](https://muend.itch.io/founderexe) |
+| **PlaceTwin** (product name Mendirek) | 3D digital twin and studio panel for two urban-design sites in Ayvalık, built for an IZTECH urban-design studio project, with a tool-calling Claude assistant grounded in the twin's data | Live site, member access only · private repo | [Project page](https://muend.github.io/projects/placetwin.html) |
+| **FOUNDER.EXE** | Startup simulation with Turkish and US rule sets, SAFE and cap-table mechanics | v1.7.0 Windows build ready, not yet uploaded to a store · private repo | |
+| **orchestration-skills** | Multi-model orchestration skill set for Claude Code: 4 skills and 6 named sub-agents routing work to Claude sub-agents, the Codex CLI and Gemini | Public · Windows + PowerShell 7 · subscription sessions only · no license file or release tag yet · no measurements published | [Repo](https://github.com/muend/orchestration-skills) |
 | **sentinel-crop-pipeline** | Reproducible Sentinel-2 preparation: discover, mask, patch, label | v0.3.2 · Apache-2.0 · PyPI · Zenodo DOI | [Repo](https://github.com/muend/sentinel-crop-pipeline) · [PyPI](https://pypi.org/project/sentinel-crop-pipeline/) · [DOI](https://doi.org/10.5281/zenodo.21284444) |
-| **agri-dss** | Zero-backend spatial decision support across 5 districts and 147 neighborhoods in Western Antalya | Live | [tarimsalkoridor.online](https://tarimsalkoridor.online) · [Repo](https://github.com/muend/agri-dss) |
+| **agri-dss** | Zero-backend spatial decision support across 5 districts and 147 neighborhoods in Western Antalya | Live prototype | [tarimsalkoridor.online](https://tarimsalkoridor.online) · [Repo](https://github.com/muend/agri-dss) |
 
 Research repos: [kutri-resilience-index](https://github.com/muend/kutri-resilience-index), an urban resilience composite indicator with a [DOI](https://doi.org/10.5281/zenodo.21030093) · [turkiye-housing-prices-pandemic](https://github.com/muend/turkiye-housing-prices-pandemic), inflation-adjusted HPI and spatial clustering · [agri-unet](https://github.com/muend/agri-unet), the downstream U-Net training track for `sentinel-crop-pipeline`.
 
@@ -105,17 +106,17 @@ flowchart TB
 ## Working on now
 
 - **Deterministic evaluation.** Exact generators, restricted verifiers, preregistered release gates, and a hard line between engineering evidence and model evidence.
-- **Language models from first principles.** `neuron-to-gpt` builds a GPT up from one neuron with a measured six-stage comparison; Pixel LLM turns the same pipeline into a game.
+- **Language models from first principles.** `neuron-to-gpt` builds a GPT up from one neuron and now trains a 124M-parameter model of its own; Pixel LLM turns the same pipeline into a game.
 - **Agent systems.** Turning tacit expert practice into portable agent instructions and guarded tools, then measuring whether the routing actually holds up.
 - **Remote sensing ML.** Spatially blocked splits, patch-aligned ground truth, and segmentation experiments downstream of a pipeline that is reproducible first.
 
-**Stack:** Python · TypeScript · Rust · PyTorch · FastAPI · PostgreSQL / PostGIS · MCP · Agent Skills · Docker · GeoPandas · Rasterio · ArcPy · PySAL
+**Stack:** Python · TypeScript · Rust · PyTorch · FastAPI · PostgreSQL / PostGIS · MCP · Agent Skills · Docker (basic) · GeoPandas · Rasterio · ArcPy
 
 ---
 
 ## Contact
 
-Open to AI engineering work: LLM evaluation and evaluation design, agent systems, MCP infrastructure and applied machine learning. Available part-time now and full-time from July 2027.
+Open to AI engineering work: LLM evaluation and evaluation design, agent systems, MCP infrastructure and applied machine learning. Availability and scope are best discussed directly.
 
 **[Portfolio](https://muend.github.io)** ([Türkçe](https://muend.github.io/tr/)) · **[LinkedIn](https://www.linkedin.com/in/muhammed-enes-duran/)** · **[nsduraan@gmail.com](mailto:nsduraan@gmail.com)**
 
@@ -125,5 +126,5 @@ Open to AI engineering work: LLM evaluation and evaluation design, agent systems
   <a href="https://pypi.org/project/arcgis-mcp-bridge/"><img src="https://img.shields.io/pypi/dm/arcgis-mcp-bridge?style=flat-square&label=downloads&color=5B635D" alt="arcgis-mcp-bridge monthly downloads"></a>
   <a href="https://github.com/muend/geoai-skills"><img src="https://img.shields.io/github/stars/muend/geoai-skills?style=flat-square&label=geoai-skills&color=A06810" alt="geoai-skills stars"></a>
   <a href="https://github.com/muend/arcgis-mcp-bridge"><img src="https://img.shields.io/github/stars/muend/arcgis-mcp-bridge?style=flat-square&label=arcgis-mcp-bridge&color=A06810" alt="arcgis-mcp-bridge stars"></a>
-  <a href="https://glama.ai/mcp/servers/muend/arcgis-mcp-bridge"><img src="https://glama.ai/mcp/servers/muend/arcgis-mcp-bridge/badges/score.svg" alt="Glama MCP quality score"></a>
+  <a href="https://glama.ai/mcp/servers/muend/arcgis-mcp-bridge"><img src="https://glama.ai/mcp/servers/muend/arcgis-mcp-bridge/badges/score.svg" alt="Glama tool-definition quality score"></a>
 </p>
