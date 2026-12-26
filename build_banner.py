@@ -27,7 +27,7 @@ RULE_Y = 214    # scale-bar rule
 TICKS = ["LLM EVALUATION", "AGENT SKILLS", "MCP", "PYTORCH", "RUST"]
 TICK_SPAN = 900
 
-LABEL = "Muhammed Enes Duran. AI engineer: LLM evaluation, agent systems, MCP tooling."
+LABEL = "Muhammed Enes Duran. Machine learning engineer, data scientist, GeoAI."
 
 # interval plot, right third
 PX0, PX1 = 1012, 1205       # plot box, same footprint the old motif had
@@ -96,7 +96,7 @@ def banner(c):
 
   <!-- name + role -->
   <text x="{M - 4}" y="132" font-family="{SANS}" font-size="60" font-weight="700" letter-spacing="-1.4" fill="{c['ink']}">Muhammed Enes Duran</text>
-  <text x="{M}" y="172" font-family="{SANS}" font-size="20" font-weight="600" letter-spacing="0.2" fill="{c['soft']}">AI engineer &#183; LLM evaluation &#183; agent systems &#183; MCP tooling</text>
+  <text x="{M}" y="172" font-family="{SANS}" font-size="20" font-weight="600" letter-spacing="0.2" fill="{c['soft']}">Machine Learning Engineer &#183; Data Scientist &#183; GeoAI</text>
 
   <!-- work ruler -->
   {scale_bar(c)}

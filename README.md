@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
-    <img src="./assets/banner-light.svg" alt="Muhammed Enes Duran. AI engineer: LLM evaluation, agent systems, MCP tooling.">
+    <img src="./assets/banner-light.svg" alt="Muhammed Enes Duran. Machine learning engineer, data scientist, GeoAI.">
   </picture>
 </p>
 
@@ -13,7 +13,7 @@
   <a href="mailto:nsduraan@gmail.com"><img src="https://img.shields.io/badge/Email-nsduraan@gmail.com-A06810?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
-I am an AI engineer. I build **LLM evaluation platforms, agent systems and the tooling around them**: benchmarks with human-adjudicated gold labels and release gates, standards-driven Agent Skills, and MCP servers that give an agent real tools without handing it the runtime.
+I am a machine learning engineer and data scientist working on GeoAI. I build **LLM evaluation platforms, agent systems and the tooling around them**: benchmarks with human-adjudicated gold labels and release gates, standards-driven Agent Skills, and MCP servers that give an agent real tools without handing it the runtime.
 
 Most recently, as an AI engineer, I built an LLM evaluation platform (a 923-case benchmark, 569 cases with human-adjudicated gold labels, bootstrap confidence intervals and release gates), and I am building language models from first principles in [neuron-to-gpt](https://github.com/muend/neuron-to-gpt). My degree is in city and regional planning, which is why much of my open-source agent tooling was first built for geospatial work.
 
