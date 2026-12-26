@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 286" width="1280" height="286" role="img" aria-label="Muhammed Enes Duran. AI engineer: LLM evaluation, agent systems, MCP tooling.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 286" width="1280" height="286" role="img" aria-label="Muhammed Enes Duran. Machine learning engineer, data scientist, GeoAI.">
   <!-- hairlines -->
   <line x1="0" y1="40" x2="1280" y2="40" stroke="#C7D2C9" stroke-width="1"/>
   <line x1="0" y1="264" x2="1280" y2="264" stroke="#C7D2C9" stroke-width="1"/>
@@ -10,7 +10,7 @@
 
   <!-- name + role -->
   <text x="84" y="132" font-family="'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif" font-size="60" font-weight="700" letter-spacing="-1.4" fill="#1A221C">Muhammed Enes Duran</text>
-  <text x="88" y="172" font-family="'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="600" letter-spacing="0.2" fill="#454D47">AI engineer &#183; LLM evaluation &#183; agent systems &#183; MCP tooling</text>
+  <text x="88" y="172" font-family="'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="600" letter-spacing="0.2" fill="#454D47">Machine Learning Engineer &#183; Data Scientist &#183; GeoAI</text>
 
   <!-- work ruler -->
   <line x1="88" y1="214" x2="988" y2="214" stroke="#C7D2C9" stroke-width="1"/>
